@@ -5,7 +5,7 @@ WORKDIR /app
 
 # curl dipakai untuk health check
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl \
+    && apt-get install -y --no-install-recommends curl libzstd1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Salin requirements dulu agar layer cache efisien
