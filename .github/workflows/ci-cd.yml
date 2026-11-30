@@ -39,8 +39,16 @@ jobs:
       - name: Smoke test container
         run: |
           podman run -d --name smoke -p 8080:8080 $LOCAL_IMAGE
-          sleep 3
-          curl -f http://localhost:8080/health
+          sleep 5
+          podman ps -a
+          if ! curl -f http://localhost:8080/health; then
+            echo "=== LOG CONTAINER ==="
+            podman logs smoke
+            echo "=== DETAIL CONTAINER ==="
+            podman inspect smoke
+            podman rm -f smoke
+            exit 1
+          fi
           podman rm -f smoke
 
       - name: Simpan image sebagai arsip
